@@ -7,6 +7,10 @@ import { Suspense } from "react";
 import { PostDetailCard } from "#/components/PostDetailCard";
 import { PostDetailLoadingIndicator } from "#/components/PostDetailLoadingIndicator";
 import { getPostQueryOptions } from "#/lib/queryOptions";
+import { OfferForm } from "#/components/OfferForm.tsx";
+import { OffersList } from "#/components/OffersList.tsx";
+import { InterestedBox } from "#/components/InterestedBox.tsx";
+import { CompositeComponent } from "@tanstack/react-start/rsc";
 
 export const Route = createFileRoute("/posts/$postId")({
   component: PostDetailPage,
@@ -39,9 +43,12 @@ function PostDetail({ postId }: PostDetailProps) {
 
   return (
     <>
-      <PostDetailCard post={data} />
-      {/* <OffersList postId={postId} /> */}
-      {/* <OfferForm postId={postId} /> */}
+      <CompositeComponent src={data.postCard}>
+        <InterestedBox postId={postId} interested={data.interested} />
+      </CompositeComponent>
+
+      <OfferForm postId={postId} />
+      <OffersList postId={postId} />
     </>
   );
 }

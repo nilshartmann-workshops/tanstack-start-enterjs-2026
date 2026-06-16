@@ -2,6 +2,7 @@ import { CategoryBadge } from "#/components/CategoryBadge";
 import Markdown from "#/components/Markdown.tsx";
 import { getCategoryConfig } from "#/config/category-config.ts";
 import type { Post } from "#/types.ts";
+import type { ReactNode } from "react";
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("de-DE", {
@@ -13,9 +14,10 @@ function formatDate(iso: string) {
 
 type PostDetailCardProps = {
   post: Post;
+  children: ReactNode;
 };
 
-export function PostDetailCard({ post }: PostDetailCardProps) {
+export function PostDetailCard({ post, children }: PostDetailCardProps) {
   const cat = getCategoryConfig(post.category);
 
   return (
@@ -43,11 +45,7 @@ export function PostDetailCard({ post }: PostDetailCardProps) {
           <InfoGridItem icon="🐾" label="Tier/Pflanze" value={post.animal} />
         </div>
 
-        <div className="interested-box">
-          <div className="interested-box-title">
-            🤝 {post.interested} interessiert
-          </div>
-        </div>
+        {children}
       </div>
     </div>
   );
